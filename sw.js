@@ -1,9 +1,27 @@
-const CACHE = 'mundo-4f9958b9';
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "./assets/index-4f9958b9.js"];
-// A versão nova assume logo; a página só recarrega na próxima abertura, sem interromper a brincadeira.
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true, ignoreVary: true }).then(r => r || fetch(e.request).catch(() => caches.match('index.html'))));
+const CACHE = 'mundo-af4d3846';
+const FILES = ["./","assets/aventura-CKAgXxnJ.mp3","assets/bear-Dd_dSN6K.mp3","assets/calma-kHgNadNb.mp3","assets/cat-ChVq_8RV.mp3","assets/chicken-DYiY-Mng.mp3","assets/cow-CwICzD20.mp3","assets/descoberta-DAmSdPVp.mp3","assets/dog-Df8QcnbW.mp3","assets/duck-BvCpEOw9.mp3","assets/elephant-DkHQxSe2.mp3","assets/giraffe-DulWGtZ5.mp3","assets/index-814fc035.js","assets/index-CVRIKIba.css","assets/lion-pv8wT9gE.mp3","assets/monkey-BM4DG0bc.mp3","assets/pig-D57LSGD4.mp3","assets/zebra-Dz8DQQ72.mp3","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","CREDITOS_AUDIO.md"];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k=>k.startsWith('mundo-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const req=e.request;
+ if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
+ e.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  const cached=await cache.match(req.url,{ignoreSearch:true,ignoreVary:true});
+  if(cached){
+   const range=req.headers.get('range');
+   if(range&&/\.(mp3|wav)(\?|$)/i.test(req.url)){
+    const data=await cached.arrayBuffer(), length=data.byteLength;
+    const m=/^bytes=(\d*)-(\d*)$/.exec(range);
+    if(m){
+      const start=m[1]?Number(m[1]):Math.max(0,length-Number(m[2]));
+      const end=m[1]?(m[2]?Math.min(Number(m[2]),length-1):length-1):length-1;
+      if(start>=length||end<start)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+length}});
+      return new Response(data.slice(start,end+1),{status:206,headers:{'Content-Type':cached.headers.get('Content-Type')||'audio/mpeg','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+length,'Accept-Ranges':'bytes'}});
+    }
+   }
+   return cached;
+  }
+  try{return await fetch(req)}catch{if(req.mode==='navigate')return (await cache.match('./index.html'))||Response.error();return Response.error()}
+ })());
 });
