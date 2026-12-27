@@ -1,5 +1,5 @@
-const CACHE = 'mundo-0cc28229';
-const FILES = ["./","assets/index-5Z3bT6gN.css","assets/index-Dt6FHHS6.js","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const CACHE = 'mundo-3d45cdfe';
+const FILES = ["./","assets/index-5Z3bT6gN.css","assets/index-B0uJeTrD.js","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 // Sem skipWaiting: a versão nova só entra quando o app é reaberto, sem interromper a brincadeira.
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
