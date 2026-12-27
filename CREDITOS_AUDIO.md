@@ -18,3 +18,6 @@ Todas as gravações abaixo são gravadas de animais reais conforme a descriçã
 | zebra.mp3 | [Zebras - Grant's Zebra Braying](https://freesound.org/people/TheKingOfGeeks360/sounds/850661/) — TheKingOfGeeks360; versão pública de prévia de alta qualidade | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 As três trilhas instrumentais originais da versão 2.0 foram remasterizadas para esta versão, preservando as composições. Não são gravações de músicas comerciais.
+
+## Narração (V2.2)
+As 274 falas são sintetizadas localmente com o motor Piper e o modelo de voz feminina [Helena pt-BR medium (brunodbarros)](https://huggingface.co/brunodbarros/piper-tts-pt_BR-helena-medium), publicado sob licença MIT. Os arquivos gerados foram convertidos em MP3 e normalizados. O modelo e dependências de geração não são necessários nem distribuídos com o jogo. A voz não depende do serviço de síntese do Safari para as perguntas fixas.
